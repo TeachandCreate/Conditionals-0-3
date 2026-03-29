@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals 0-3 | Kawaii English</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-quicksand@5.0.0/index.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            margin: 0;
+        }
+        
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            aspect-ratio: 16/9;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #fbcfe8 0%, #bae6fd 100%);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ec4899;
+            text-shadow: 2px 2px 0px white;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: white;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #fbcfe8 0%, #bae6fd 100%);
+            color: #ec4899;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+        
+        .content {
+            flex: 1;
+            padding: 16px;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .content.active {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 16px;
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 12px;
+            overflow: hidden;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+        
+        .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        
+        .info-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .info-panel::-webkit-scrollbar-thumb {
+            background: #fbcfe8;
+            border-radius: 4px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid #f1f5f9;
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ec4899;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+        
+        .formula {
+            background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%);
+            padding: 14px;
+            border-radius: 14px;
+            font-family: monospace;
+            font-size: 18px;
+            color: #7c3aed;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .example {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 14px;
+            border-left: 4px solid #0ea5e9;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .quiz-section {
+            margin-top: 12px;
+        }
+        
+        .quiz-question {
+            font-size: 18px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .quiz-option {
+            padding: 14px 18px;
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .quiz-option:hover {
+            border-color: #fbcfe8;
+            background: #fdf2f8;
+            transform: scale(1.02);
+        }
+        
+        .quiz-option.correct {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #15803d;
+            animation: correctPulse 0.5s ease;
+        }
+        
+        .quiz-option.wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #b91c1c;
+            animation: wrongShake 0.5s ease;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .feedback {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 14px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+            display: none;
+            animation: popIn 0.3s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .feedback.success {
+            background: #dcfce7;
+            color: #15803d;
+            display: block;
+        }
+        
+        .feedback.error {
+            background: #fee2e2;
+            color: #b91c1c;
+            display: block;
+        }
+        
+        .nav-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .next-btn {
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #fbcfe8 0%, #bae6fd 100%);
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #ec4899;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+        }
+        
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .final-quiz {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+        
+        .final-quiz-item {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .final-quiz-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+        }
+        
+        .score-display {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ec4899;
+            text-align: center;
+            margin-top: 16px;
+            animation: popIn 0.5s ease;
+        }
+        
+        .emoji {
+            font-size: 32px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fbcfe8 0%, #bae6fd 100%);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .question-counter {
+            font-size: 16px;
+            color: #64748b;
+            text-align: right;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        
+        .quiz-image {
+            width: 100%;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #fbcfe8;
+            animation: fall 3s linear forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .star-rating {
+            font-size: 40px;
+            text-align: center;
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="title">✨ Conditionals 0-3 ✨</div>
+            <div class="emoji">🎀</div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab(0)">Type 0 🔬</button>
+            <button class="tab-btn" onclick="showTab(1)">Type 1 🌟</button>
+            <button class="tab-btn" onclick="showTab(2)">Type 2 🦄</button>
+            <button class="tab-btn" onclick="showTab(3)">Type 3 ⏰</button>
+            <button class="tab-btn" onclick="showTab(4)">Final Quiz 🏆</button>
+        </div>
+        
+        <!-- Type 0 -->
+        <div id="tab-0" class="content active">
+            <div class="image-container">
+                <img src="https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png" alt="Conditional 0">
+            </div>
+            <div class="info-panel">
+                <div class="card">
+                    <div class="card-title">🔬 Conditional 0: Факты!</div>
+                    <p class="card-text">
+                        Привет! 🍬 Это про вещи, которые ВСЕГДА правдивы! Используется для научных фактов и общих истин.
+                    </p>
+                    <div class="formula">If + Present Simple, Present Simple</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">💡 Примеры</div>
+                    <div class="example">If you heat ice, it melts. ❄️</div>
+                    <div class="example">If I drink coffee, I can't sleep. ☕</div>
+                    <div class="example">Plants die if they don't get water. 🌱</div>
+                </div>
+                
+                <div class="card quiz-section">
+                    <div class="card-title">🎯 Квиз (10 вопросов)</div>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-0" style="width: 0%"></div></div>
+                    <div class="question-counter" id="counter-0">Вопрос 1/10</div>
+                    
+                    <div id="quiz-0-container"></div>
+                    
+                    <div class="nav-btns">
+                        <button class="next-btn" onclick="prevQuestion(0)" id="prev-0" disabled>← Назад</button>
+                        <button class="next-btn" onclick="nextQuestion(0)" id="next-0" disabled>Дальше →</button>
+                    </div>
+                    <div id="feedback-0" class="feedback"></div>
+                    <button class="next-btn" onclick="showTab(1)" style="margin-top: 12px; display: none;" id="finish-0">Следующая тема →</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Type 1 -->
+        <div id="tab-1" class="content">
+            <div class="image-container">
+                <img src="https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png" alt="Conditional 1">
+            </div>
+            <div class="info-panel">
+                <div class="card">
+                    <div class="card-title">🌟 Conditional 1: Реальное будущее!</div>
+                    <p class="card-text">
+                        Ооо, это про реальные планы! ✨ Если ты сделаешь что-то сейчас, случится что-то в будущем!
+                    </p>
+                    <div class="formula">If + Present Simple, will + verb</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">💡 Примеры</div>
+                    <div class="example">If it rains, I will stay home. 🌧️</div>
+                    <div class="example">If you study hard, you will pass the exam. 📚</div>
+                    <div class="example">She will be happy if you call her. 📞</div>
+                </div>
+                
+                <div class="card quiz-section">
+                    <div class="card-title">🎯 Квиз (10 вопросов)</div>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-1" style="width: 0%"></div></div>
+                    <div class="question-counter" id="counter-1">Вопрос 1/10</div>
+                    
+                    <div id="quiz-1-container"></div>
+                    
+                    <div class="nav-btns">
+                        <button class="next-btn" onclick="prevQuestion(1)" id="prev-1" disabled>← Назад</button>
+                        <button class="next-btn" onclick="nextQuestion(1)" id="next-1" disabled>Дальше →</button>
+                    </div>
+                    <div id="feedback-1" class="feedback"></div>
+                    <button class="next-btn" onclick="showTab(2)" style="margin-top: 12px; display: none;" id="finish-1">Следующая тема →</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Type 2 -->
+        <div id="tab-2" class="content">
+            <div class="image-container">
+                <img src="https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png" alt="Conditional 2">
+            </div>
+            <div class="info-panel">
+                <div class="card">
+                    <div class="card-title">🦄 Conditional 2: Мечты и фантазии!</div>
+                    <p class="card-text">
+                        Ооо, это про мечты! 💭 Ситуации, которые маловероятны или невозможны сейчас.
+                    </p>
+                    <div class="formula">If + Past Simple, would + verb</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">💡 Примеры</div>
+                    <div class="example">If I won the lottery, I would buy a castle. 🏰</div>
+                    <div class="example">If I were you, I would study more. 📖</div>
+                    <div class="example">She would travel the world if she had money. ✈️</div>
+                </div>
+                
+                <div class="card quiz-section">
+                    <div class="card-title">🎯 Квиз (10 вопросов)</div>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-2" style="width: 0%"></div></div>
+                    <div class="question-counter" id="counter-2">Вопрос 1/10</div>
+                    
+                    <div id="quiz-2-container"></div>
+                    
+                    <div class="nav-btns">
+                        <button class="next-btn" onclick="prevQuestion(2)" id="prev-2" disabled>← Назад</button>
+                        <button class="next-btn" onclick="nextQuestion(2)" id="next-2" disabled>Дальше →</button>
+                    </div>
+                    <div id="feedback-2" class="feedback"></div>
+                    <button class="next-btn" onclick="showTab(3)" style="margin-top: 12px; display: none;" id="finish-2">Следующая тема →</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Type 3 -->
+        <div id="tab-3" class="content">
+            <div class="image-container">
+                <img src="https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png" alt="Conditional 3">
+            </div>
+            <div class="info-panel">
+                <div class="card">
+                    <div class="card-title">⏰ Conditional 3: Сожаления о прошлом!</div>
+                    <p class="card-text">
+                        О нет, это про "если бы"... 😢 Ситуации в прошлом, которые уже нельзя изменить.
+                    </p>
+                    <div class="formula">If + Past Perfect, would have + V3</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">💡 Примеры</div>
+                    <div class="example">If I had studied, I would have passed. 📚</div>
+                    <div class="example">If she had called, I would have answered. 📞</div>
+                    <div class="example">They would have won if they had practiced. 🏆</div>
+                </div>
+                
+                <div class="card quiz-section">
+                    <div class="card-title">🎯 Квиз (10 вопросов)</div>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-3" style="width: 0%"></div></div>
+                    <div class="question-counter" id="counter-3">Вопрос 1/10</div>
+                    
+                    <div id="quiz-3-container"></div>
+                    
+                    <div class="nav-btns">
+                        <button class="next-btn" onclick="prevQuestion(3)" id="prev-3" disabled>← Назад</button>
+                        <button class="next-btn" onclick="nextQuestion(3)" id="next-3" disabled>Дальше →</button>
+                    </div>
+                    <div id="feedback-3" class="feedback"></div>
+                    <button class="next-btn" onclick="showTab(4)" style="margin-top: 12px; display: none;" id="finish-3">Финальный квиз →</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Final Quiz -->
+        <div id="tab-4" class="content">
+            <div class="info-panel" style="grid-column: 1 / -1; display: block;">
+                <div class="card">
+                    <div class="card-title">🏆 Финальный Квиз! (10 вопросов)</div>
+                    <p class="card-text">
+                        Проверь себя! Выбери правильный тип условного предложения! 💕
+                    </p>
+                    <div class="progress-bar"><div class="progress-fill" id="progress-final" style="width: 0%"></div></div>
+                    <div class="question-counter" id="counter-final">Вопрос 1/10</div>
+                </div>
+                
+                <div id="final-quiz-container" style="margin-top: 16px;"></div>
+                
+                <div class="nav-btns">
+                    <button class="next-btn" onclick="prevFinalQuestion()" id="prev-final" disabled>← Назад</button>
+                    <button class="next-btn" onclick="nextFinalQuestion()" id="next-final" disabled>Дальше →</button>
+                </div>
+                <div id="final-feedback" class="feedback"></div>
+                <div id="final-score" class="score-display" style="display:none;"></div>
+                <div id="star-rating" class="star-rating" style="display:none;"></div>
+                <button id="restart-btn" class="next-btn" style="display:none; margin-top: 16px;" onclick="restartFinalQuiz()">Начать заново 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Audio context for sound effects
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            if (type === 'correct') {
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.15);
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } else if (type === 'complete') {
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime + i * 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.15 + 0.3);
+                    osc.start(audioContext.currentTime + i * 0.15);
+                    osc.stop(audioContext.currentTime + i * 0.15 + 0.3);
+                });
+            }
+        }
+        
+        function createConfetti() {
+            const colors = ['#fbcfe8', '#bae6fd', '#dcfce7', '#fef3c7', '#fce7f3'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+        
+        // Quiz data for each type with images
+        const quizImages = {
+            0: [
+                "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png",
+                "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png",
+                "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png",
+                "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png"
+            ]
+        };
+        
+        const quizData = {
+            0: [
+                { q: "If you heat ice, it ___ (melt).", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["melts", "will melt", "would melt", "melted"], correct: 0 },
+                { q: "If I drink coffee, I ___ (not sleep).", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["don't sleep", "won't sleep", "wouldn't sleep", "didn't sleep"], correct: 0 },
+                { q: "Plants ___ (die) if they don't get water.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["die", "will die", "would die", "died"], correct: 0 },
+                { q: "If you mix red and white, you ___ (get) pink.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["get", "will get", "would get", "got"], correct: 0 },
+                { q: "Water ___ (boil) if you heat it to 100°C.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["boils", "will boil", "would boil", "boiled"], correct: 0 },
+                { q: "If I eat too much, I ___ (feel) sick.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["feel", "will feel", "would feel", "felt"], correct: 0 },
+                { q: "She ___ (smile) if you say something nice.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["smiles", "will smile", "would smile", "smiled"], correct: 0 },
+                { q: "If you freeze water, it ___ (become) ice.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["becomes", "will become", "would become", "became"], correct: 0 },
+                { q: "I ___ (get) tired if I work too hard.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["get", "will get", "would get", "got"], correct: 0 },
+                { q: "If they don't eat, they ___ (get) hungry.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["get", "will get", "would get", "got"], correct: 0 }
+            ],
+            1: [
+                { q: "If it rains, I ___ (stay) home.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["stay", "will stay", "would stay", "stayed"], correct: 1 },
+                { q: "If you study hard, you ___ (pass) the exam.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["pass", "will pass", "would pass", "passed"], correct: 1 },
+                { q: "She ___ (be) happy if you call her.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["is", "will be", "would be", "was"], correct: 1 },
+                { q: "If I see him, I ___ (tell) him.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["tell", "will tell", "would tell", "told"], correct: 1 },
+                { q: "They ___ (come) if you invite them.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["come", "will come", "would come", "came"], correct: 1 },
+                { q: "If he doesn't hurry, he ___ (miss) the bus.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["misses", "will miss", "would miss", "missed"], correct: 1 },
+                { q: "I ___ (buy) a car if I save enough money.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["buy", "will buy", "would buy", "bought"], correct: 1 },
+                { q: "If she studies, she ___ (get) good grades.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["gets", "will get", "would get", "got"], correct: 1 },
+                { q: "We ___ (go) to the beach if the weather is nice.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["go", "will go", "would go", "went"], correct: 1 },
+                { q: "If you help me, I ___ (finish) faster.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["finish", "will finish", "would finish", "finished"], correct: 1 }
+            ],
+            2: [
+                { q: "If I won the lottery, I ___ (buy) a castle.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["buy", "will buy", "would buy", "bought"], correct: 2 },
+                { q: "If I were you, I ___ (study) more.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["study", "will study", "would study", "studied"], correct: 2 },
+                { q: "She ___ (travel) the world if she had money.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["travels", "will travel", "would travel", "traveled"], correct: 2 },
+                { q: "If I had a million dollars, I ___ (quit) my job.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["quit", "will quit", "would quit", "quitted"], correct: 2 },
+                { q: "They ___ (move) to another country if they could.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["move", "will move", "would move", "moved"], correct: 2 },
+                { q: "If he knew the answer, he ___ (tell) us.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["tells", "will tell", "would tell", "told"], correct: 2 },
+                { q: "I ___ (be) happier if I lived near the ocean.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["am", "will be", "would be", "was"], correct: 2 },
+                { q: "If she spoke English, she ___ (apply) for the job.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["applies", "will apply", "would apply", "applied"], correct: 2 },
+                { q: "We ___ (help) you if we had time.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["help", "will help", "would help", "helped"], correct: 2 },
+                { q: "If it weren't so cold, we ___ (go) outside.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["go", "will go", "would go", "went"], correct: 2 }
+            ],
+            3: [
+                { q: "If I had studied, I ___ (pass) the exam.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["pass", "will pass", "would pass", "would have passed"], correct: 3 },
+                { q: "If she had called, I ___ (answer).", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["answer", "will answer", "would answer", "would have answered"], correct: 3 },
+                { q: "They ___ (win) if they had practiced.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["win", "will win", "would win", "would have won"], correct: 3 },
+                { q: "If you had told me, I ___ (come).", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["come", "will come", "would come", "would have come"], correct: 3 },
+                { q: "He ___ (not be) late if he had left earlier.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["isn't", "won't be", "wouldn't be", "wouldn't have been"], correct: 3 },
+                { q: "If we had known, we ___ (help).", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["help", "will help", "would help", "would have helped"], correct: 3 },
+                { q: "She ___ (be) angry if you had seen her.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png", options: ["is", "will be", "would be", "would have been"], correct: 3 },
+                { q: "If they had invited me, I ___ (go).", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png", options: ["go", "will go", "would go", "would have gone"], correct: 3 },
+                { q: "I ___ (buy) it if I had had money.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png", options: ["buy", "will buy", "would buy", "would have bought"], correct: 3 },
+                { q: "If he had trained harder, he ___ (win) the race.", img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png", options: ["wins", "will win", "would win", "would have won"], correct: 3 }
+            ]
+        };
+
+        const finalQuizData = [
+            { q: "If you heat water to 100°C, it boils.", type: 0, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png" },
+            { q: "If I save money, I will buy a new phone.", type: 1, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png" },
+            { q: "If I were a bird, I would fly to you.", type: 2, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png" },
+            { q: "If I had known, I would have come.", type: 3, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png" },
+            { q: "If you don't water plants, they die.", type: 0, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png" },
+            { q: "If it snows, we will stay inside.", type: 1, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/1ddbd561e-5084-4fef-a77e-516c99ddcd4c.png" },
+            { q: "If I had wings, I would fly.", type: 2, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png" },
+            { q: "If she had studied, she would have passed.", type: 3, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/171b2a7c4-3814-47f3-a3f3-8758c49712fd.png" },
+            { q: "If you touch fire, you get burned.", type: 0, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/163c45eb5-cb34-4e79-ab03-b0c3e252bb69.png" },
+            { q: "If I were rich, I would travel the world.", type: 2, img: "https://image.qwenlm.ai/public_source/109e6843-d9b1-4bfd-805e-023bfc5d4929/18d2b50f6-4c77-48d7-8258-6ff919db3bb1.png" }
+        ];
+
+        let currentQuiz = { 0: 0, 1: 0, 2: 0, 3: 0 };
+        let quizAnswers = { 0: {}, 1: {}, 2: {}, 3: {} };
+        let finalQuizCurrent = 0;
+        let finalQuizAnswers = {};
+        let finalScore = 0;
+
+        function showTab(tabIndex) {
+            document.querySelectorAll('.content').forEach((content, index) => {
+                content.classList.remove('active');
+                if (index === tabIndex) {
+                    content.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+                btn.classList.remove('active');
+                if (index === tabIndex) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            if (tabIndex === 4) {
+                initFinalQuiz();
+            }
+        }
+
+        function initQuiz(type) {
+            const container = document.getElementById(`quiz-${type}-container`);
+            container.innerHTML = '';
+            
+            const data = quizData[type];
+            const currentQ = currentQuiz[type];
+            const question = data[currentQ];
+            
+            const img = document.createElement('img');
+            img.className = 'quiz-image';
+            img.src = question.img;
+            img.alt = 'Question';
+            container.appendChild(img);
+            
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-question';
+            qDiv.textContent = question.q;
+            container.appendChild(qDiv);
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'quiz-options';
+            
+            question.options.forEach((opt, idx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'quiz-option';
+                optDiv.textContent = opt;
+                optDiv.onclick = () => selectAnswer(type, currentQ, idx, optDiv);
+                
+                if (quizAnswers[type][currentQ] !== undefined) {
+                    optDiv.style.pointerEvents = 'none';
+                    if (idx === question.correct) {
+                        optDiv.classList.add('correct');
+                    } else if (idx === quizAnswers[type][currentQ] && idx !== question.correct) {
+                        optDiv.classList.add('wrong');
+                    }
+                }
+                
+                optionsDiv.appendChild(optDiv);
+            });
+            
+            container.appendChild(optionsDiv);
+            
+            updateProgress(type);
+            updateButtons(type);
+        }
+
+        function selectAnswer(type, qIdx, optIdx, element) {
+            if (quizAnswers[type][qIdx] !== undefined) return;
+            
+            quizAnswers[type][qIdx] = optIdx;
+            const question = quizData[type][qIdx];
+            const feedback = document.getElementById(`feedback-${type}`);
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (optIdx === question.correct) {
+                element.classList.add('correct');
+                feedback.textContent = 'Правильно! Ты супер! 🎉';
+                feedback.className = 'feedback success';
+                playSound('correct');
+            } else {
+                element.classList.add('wrong');
+                options[question.correct].classList.add('correct');
+                feedback.textContent = 'Ой-ой! Правильный ответ подсвечен! 💕';
+                feedback.className = 'feedback error';
+                playSound('wrong');
+            }
+            
+            updateButtons(type);
+            
+            if (qIdx === 9) {
+                document.getElementById(`finish-${type}`).style.display = 'block';
+                playSound('complete');
+                createConfetti();
+            }
+        }
+
+        function nextQuestion(type) {
+            if (currentQuiz[type] < 9) {
+                currentQuiz[type]++;
+                document.getElementById(`feedback-${type}`).style.display = 'none';
+                initQuiz(type);
+            }
+        }
+
+        function prevQuestion(type) {
+            if (currentQuiz[type] > 0) {
+                currentQuiz[type]--;
+                document.getElementById(`feedback-${type}`).style.display = 'none';
+                initQuiz(type);
+            }
+        }
+
+        function updateProgress(type) {
+            const progress = ((currentQuiz[type] + 1) / 10) * 100;
+            document.getElementById(`progress-${type}`).style.width = `${progress}%`;
+            document.getElementById(`counter-${type}`).textContent = `Вопрос ${currentQuiz[type] + 1}/10`;
+        }
+
+        function updateButtons(type) {
+            document.getElementById(`prev-${type}`).disabled = currentQuiz[type] === 0;
+            document.getElementById(`next-${type}`).disabled = quizAnswers[type][currentQuiz[type]] === undefined;
+            
+            if (currentQuiz[type] === 9 && quizAnswers[type][9] !== undefined) {
+                document.getElementById(`next-${type}`).style.display = 'none';
+            } else {
+                document.getElementById(`next-${type}`).style.display = 'block';
+            }
+        }
+
+        function initFinalQuiz() {
+            finalQuizCurrent = 0;
+            finalQuizAnswers = {};
+            finalScore = 0;
+            document.getElementById('final-score').style.display = 'none';
+            document.getElementById('star-rating').style.display = 'none';
+            document.getElementById('restart-btn').style.display = 'none';
+            document.getElementById('final-feedback').style.display = 'none';
+            renderFinalQuestion();
+        }
+
+        function renderFinalQuestion() {
+            const container = document.getElementById('final-quiz-container');
+            container.innerHTML = '';
+            
+            const data = finalQuizData[finalQuizCurrent];
+            
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'final-quiz-item';
+            itemDiv.style.maxWidth = '600px';
+            itemDiv.style.margin = '0 auto';
+            
+            const img = document.createElement('img');
+            img.src = data.img;
+            img.alt = 'Quiz';
+            itemDiv.appendChild(img);
+            
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-question';
+            qDiv.textContent = data.q;
+            itemDiv.appendChild(qDiv);
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'quiz-options';
+            
+            ['Type 0 🔬', 'Type 1 🌟', 'Type 2 🦄', 'Type 3 ⏰'].forEach((label, idx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'quiz-option';
+                optDiv.textContent = label;
+                optDiv.onclick = () => selectFinalAnswer(idx, optDiv);
+                
+                if (finalQuizAnswers[finalQuizCurrent] !== undefined) {
+                    optDiv.style.pointerEvents = 'none';
+                    if (idx === data.type) {
+                        optDiv.classList.add('correct');
+                    } else if (idx === finalQuizAnswers[finalQuizCurrent] && idx !== data.type) {
+                        optDiv.classList.add('wrong');
+                    }
+                }
+                
+                optionsDiv.appendChild(optDiv);
+            });
+            
+            itemDiv.appendChild(optionsDiv);
+            container.appendChild(itemDiv);
+            
+            updateFinalProgress();
+            updateFinalButtons();
+        }
+
+        function selectFinalAnswer(optIdx, element) {
+            if (finalQuizAnswers[finalQuizCurrent] !== undefined) return;
+            
+            finalQuizAnswers[finalQuizCurrent] = optIdx;
+            const question = finalQuizData[finalQuizCurrent];
+            const feedback = document.getElementById('final-feedback');
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (optIdx === question.type) {
+                element.classList.add('correct');
+                feedback.textContent = 'Правильно! Ты супер! 🎉';
+                feedback.className = 'feedback success';
+                finalScore++;
+                playSound('correct');
+            } else {
+                element.classList.add('wrong');
+                options[question.type].classList.add('correct');
+                feedback.textContent = 'Ой-ой! Правильный ответ подсвечен! 💕';
+                feedback.className = 'feedback error';
+                playSound('wrong');
+            }
+            
+            feedback.style.display = 'block';
+            updateFinalButtons();
+            
+            if (finalQuizCurrent === 9) {
+                showFinalScore();
+            }
+        }
+
+        function nextFinalQuestion() {
+            if (finalQuizCurrent < 9) {
+                finalQuizCurrent++;
+                document.getElementById('final-feedback').style.display = 'none';
+                renderFinalQuestion();
+            }
+        }
+
+        function prevFinalQuestion() {
+            if (finalQuizCurrent > 0) {
+                finalQuizCurrent--;
+                document.getElementById('final-feedback').style.display = 'none';
+                renderFinalQuestion();
+            }
+        }
+
+        function updateFinalProgress() {
+            const progress = ((finalQuizCurrent + 1) / 10) * 100;
+            document.getElementById(`progress-final`).style.width = `${progress}%`;
+            document.getElementById(`counter-final`).textContent = `Вопрос ${finalQuizCurrent + 1}/10`;
+        }
+
+        function updateFinalButtons() {
+            document.getElementById('prev-final').disabled = finalQuizCurrent === 0;
+            document.getElementById('next-final').disabled = finalQuizAnswers[finalQuizCurrent] === undefined;
+            
+            if (finalQuizCurrent === 9 && finalQuizAnswers[9] !== undefined) {
+                document.getElementById('next-final').style.display = 'none';
+            } else {
+                document.getElementById('next-final').style.display = 'block';
+            }
+        }
+
+        function showFinalScore() {
+            const scoreDisplay = document.getElementById('final-score');
+            const starRating = document.getElementById('star-rating');
+            const restartBtn = document.getElementById('restart-btn');
+            
+            let message = '';
+            let stars = '';
+            
+            if (finalScore === 10) {
+                message = 'Идеально! Ты гений! 🌟';
+                stars = '⭐⭐⭐⭐⭐';
+                playSound('complete');
+                createConfetti();
+            } else if (finalScore >= 8) {
+                message = 'Отлично! Почти идеально! 💕';
+                stars = '⭐⭐⭐⭐';
+                playSound('complete');
+            } else if (finalScore >= 5) {
+                message = 'Хорошо! Но можно лучше! 📚';
+                stars = '⭐⭐⭐';
+            } else {
+                message = 'Не сдавайся! Попробуй еще! 💪';
+                stars = '⭐⭐';
+            }
+            
+            scoreDisplay.textContent = `Твой результат: ${finalScore}/10 ${message}`;
+            scoreDisplay.style.display = 'block';
+            starRating.textContent = stars;
+            starRating.style.display = 'block';
+            restartBtn.style.display = 'block';
+        }
+
+        function restartFinalQuiz() {
+            initFinalQuiz();
+        }
+
+        // Initialize all quizzes
+        [0, 1, 2, 3].forEach(type => initQuiz(type));
+    </script>
+</body>
+</html>
+
